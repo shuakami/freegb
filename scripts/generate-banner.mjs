@@ -38,7 +38,7 @@ const html = readFileSync(join(repoRoot, "scripts", "banner-template.html"), "ut
   .replace("{{SNIFFER_ICON}}", "spacesniffer-icon.png")
   .replace("{{SHADER_URL}}", "./paper-shaders-0.0.77.js");
 
-const serveDir = mkdtempSync(join(tmpdir(), "spacesniff-banner-"));
+const serveDir = mkdtempSync(join(tmpdir(), "nogb-banner-"));
 writeFileSync(join(serveDir, "banner.html"), html);
 copyFileSync(
   join(repoRoot, "docs", "images", "spacesniffer-icon.png"),

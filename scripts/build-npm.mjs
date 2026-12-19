@@ -4,9 +4,9 @@
 // Usage: node scripts/build-npm.mjs <binaries-dir>
 //   <binaries-dir> must contain one subdirectory per npm platform id
 //   (win32-x64, linux-x64, darwin-arm64, ...), each with the compiled
-//   spacesniff[.exe] binary inside (as produced by the release workflow).
+//   nogb[.exe] binary inside (as produced by the release workflow).
 //
-// Output: npm/spacesniff-<platform>-<arch>/ packages ready for `npm publish`.
+// Output: npm/nogb-<platform>-<arch>/ packages ready for `npm publish`.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -18,20 +18,20 @@ if (!binDir) {
 }
 
 const mainPkg = JSON.parse(
-  fs.readFileSync(path.join(root, "npm/spacesniff/package.json"), "utf8")
+  fs.readFileSync(path.join(root, "npm/nogb/package.json"), "utf8")
 );
 const version = mainPkg.version;
 const generated = [];
 
 for (const platformId of fs.readdirSync(binDir)) {
   const [os, cpu] = platformId.split("-");
-  const exe = os === "win32" ? "spacesniff.exe" : "spacesniff";
+  const exe = os === "win32" ? "nogb.exe" : "nogb";
   const src = path.join(binDir, platformId, exe);
   if (!fs.existsSync(src)) {
     console.error(`skip ${platformId}: ${src} not found`);
     continue;
   }
-  const pkgDir = path.join(root, `npm/spacesniff-${platformId}`);
+  const pkgDir = path.join(root, `npm/nogb-${platformId}`);
   fs.mkdirSync(path.join(pkgDir, "bin"), { recursive: true });
   fs.copyFileSync(src, path.join(pkgDir, "bin", exe));
   if (os !== "win32") fs.chmodSync(path.join(pkgDir, "bin", exe), 0o755);
@@ -39,9 +39,9 @@ for (const platformId of fs.readdirSync(binDir)) {
     path.join(pkgDir, "package.json"),
     JSON.stringify(
       {
-        name: `@cialloagent/spacesniff-${platformId}`,
+        name: `@cialloagent/nogb-${platformId}`,
         version,
-        description: `spacesniff prebuilt binary for ${platformId}`,
+        description: `nogb prebuilt binary for ${platformId}`,
         license: "MIT",
         repository: mainPkg.repository,
         os: [os],
@@ -51,15 +51,15 @@ for (const platformId of fs.readdirSync(binDir)) {
       2
     ) + "\n"
   );
-  console.log(`generated npm/spacesniff-${platformId}`);
+  console.log(`generated npm/nogb-${platformId}`);
   generated.push(platformId);
 }
 
 // Point the main package's optionalDependencies at the packages actually generated.
 mainPkg.optionalDependencies = Object.fromEntries(
-  generated.sort().map((p) => [`@cialloagent/spacesniff-${p}`, version])
+  generated.sort().map((p) => [`@cialloagent/nogb-${p}`, version])
 );
 fs.writeFileSync(
-  path.join(root, "npm/spacesniff/package.json"),
+  path.join(root, "npm/nogb/package.json"),
   JSON.stringify(mainPkg, null, 2) + "\n"
 );

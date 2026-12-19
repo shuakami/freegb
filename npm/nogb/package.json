@@ -1,11 +1,11 @@
 {
-  "name": "spacesniff",
-  "version": "0.1.7",
+  "name": "nogb",
+  "version": "0.1.8",
   "description": "Agent-first disk space analyzer: blazing-fast parallel scans with compact, machine-readable output",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shuakami/spacesniff.git"
+    "url": "git+https://github.com/shuakami/nogb.git"
   },
   "keywords": [
     "disk",
@@ -17,12 +17,12 @@
     "cleanup"
   ],
   "bin": {
-    "spacesniff": "bin/spacesniff.js"
+    "nogb": "bin/nogb.js"
   },
   "engines": {
     "node": ">=16"
   },
   "optionalDependencies": {
-    "@cialloagent/spacesniff-win32-x64": "0.1.7"
+    "@cialloagent/nogb-win32-x64": "0.1.8"
   }
 }

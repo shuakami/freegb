@@ -1,6 +1,6 @@
 ![][image-banner]
 
-spacesniff is a disk space analyzer built for AI agents. Point it at a directory and it answers *"where did my disk space go?"* in one fast, compact, machine-readable shot — like SpaceSniffer, but the "treemap" is a few KB of JSON that fits in a context window instead of pixels on a screen.
+nogb is a disk space analyzer built for AI agents. Point it at a directory and it answers *"where did my disk space go?"* in one fast, compact, machine-readable shot — like SpaceSniffer, but the "treemap" is a few KB of JSON that fits in a context window instead of pixels on a screen.
 
 Your agent scans, drills down, decides what is safe to remove, verifies with a dry-run receipt, then deletes — nothing is ever removed without `--force`.
 
@@ -11,11 +11,11 @@ Your agent scans, drills down, decides what is safe to remove, verifies with a d
 Tell your agent (Claude Code, Cursor, Devin, Copilot, Windsurf, ...):
 
 ```
-My disk is full. Run `npx -y --loglevel=error spacesniff agent` to learn the tool, then find out
+My disk is full. Run `npx -y --loglevel=error nogb agent` to learn the tool, then find out
 where the space went and clean it up. Ask me before deleting anything.
 ```
 
-`spacesniff agent` prints the complete usage protocol — the scan → drill-down → dry-run → delete loop, the JSON schema, and the safety rules. Any agent learns the whole tool from that one command; no docs, no MCP server, no configuration.
+`nogb agent` prints the complete usage protocol — the scan → drill-down → dry-run → delete loop, the JSON schema, and the safety rules. Any agent learns the whole tool from that one command; no docs, no MCP server, no configuration.
 
 ![][feature-scan]
 
@@ -26,23 +26,23 @@ where the space went and clean it up. Ask me before deleting anything.
 ## Install
 
 ```bash
-npx spacesniff            # zero-install (prebuilt binary per platform)
-npm i -g spacesniff
-cargo install spacesniff  # or build from source
+npx nogb agent  # zero-install (prebuilt binary per platform)
+npm i -g nogb
+cargo install --git https://github.com/shuakami/nogb  # or build from source
 ```
 
-> Issuing many commands in parallel (agents love to)? Install globally first, or run one `npx` call to completion before fanning out — npm's shared `_npx` cache is not safe for concurrent cold starts (EBUSY/EPERM races inside npm itself). `spacesniff agent` includes this rule.
+> Issuing many commands in parallel (agents love to)? Install globally first, or run one `npx` call to completion before fanning out — npm's shared `_npx` cache is not safe for concurrent cold starts (EBUSY/EPERM races inside npm itself). `nogb agent` includes this rule.
 
 ## Usage
 
 ```bash
-spacesniff C:\            # where did the space go? (tree, depth 3, top 10/level)
-spacesniff scan ~/code --json -d 2 -n 5 --min-size 50MB
-spacesniff find ~/code node_modules target .venv   # every dir with that name + size, sorted
-spacesniff files ~/Downloads -n 25       # largest individual files
-spacesniff scan . --exclude .git         # skip directories by name
-spacesniff delete node_modules target    # dry-run: shows reclaimable bytes
-spacesniff delete node_modules --force   # actually delete, prints receipt
+nogb C:\            # where did the space go? (tree, depth 3, top 10/level)
+nogb scan ~/code --json -d 2 -n 5 --min-size 50MB
+nogb find ~/code node_modules target .venv   # every dir with that name + size, sorted
+nogb files ~/Downloads -n 25       # largest individual files
+nogb scan . --exclude .git         # skip directories by name
+nogb delete node_modules target    # dry-run: shows reclaimable bytes
+nogb delete node_modules --force   # actually delete, prints receipt
 ```
 
 ```
@@ -92,5 +92,5 @@ Every command takes `--json` and emits a stable schema. Scan:
 [feature-scan]: docs/images/feature-scan.png
 [feature-find]: docs/images/feature-find.png
 [feature-delete]: docs/images/feature-delete.png
-[issues-link]: https://github.com/shuakami/spacesniff/issues
+[issues-link]: https://github.com/shuakami/nogb/issues
 [license-link]: LICENSE

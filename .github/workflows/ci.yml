@@ -20,7 +20,7 @@ jobs:
       - name: Smoke test
         shell: bash
         run: |
-          BIN=target/release/spacesniff
+          BIN=target/release/nogb
           [[ "${{ matrix.os }}" == windows-* ]] && BIN=$BIN.exe
           $BIN . --json -d 2 | head -50
           $BIN files . -n 5

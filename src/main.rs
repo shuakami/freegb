@@ -10,18 +10,18 @@ use clap::{Args, Parser, Subcommand};
 
 use crate::scan::{ScanOptions, Scanner};
 
-/// spacesniff — agent-first disk space analyzer.
+/// nogb — agent-first disk space analyzer.
 ///
 /// Answers "where did my disk space go?" in one fast, compact, machine-readable
 /// shot. Designed so an AI agent (or a human) can see the whole picture in a
 /// few KB of output, then drill down by re-running on a subdirectory.
 #[derive(Parser)]
-#[command(name = "spacesniff", version, about, arg_required_else_help = false)]
+#[command(name = "nogb", version, about, arg_required_else_help = false)]
 struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
 
-    /// Path to scan (shorthand for `spacesniff scan <PATH>`)
+    /// Path to scan (shorthand for `nogb scan <PATH>`)
     #[arg(value_name = "PATH")]
     path: Option<PathBuf>,
 
@@ -144,25 +144,25 @@ fn main() -> Result<()> {
     }
 }
 
-const AGENT_PROTOCOL: &str = r#"spacesniff agent protocol v1
+const AGENT_PROTOCOL: &str = r#"nogb agent protocol v1
 
 Goal: answer "where did the disk space go" and reclaim space safely.
 
 Loop:
-1. spacesniff scan <root> --json          # full picture in a few KB
+1. nogb scan <root> --json          # full picture in a few KB
    - tree: children sorted by size desc, max --depth levels, --top per level
    - "other" = folded children; sizes always add up to the parent
-2. spacesniff scan <root>/<biggest-subdir> --json   # drill down (fast, re-run freely)
-3. spacesniff find <root> node_modules target .venv --json
+2. nogb scan <root>/<biggest-subdir> --json   # drill down (fast, re-run freely)
+3. nogb find <root> node_modules target .venv --json
    # every dir with one of those names + its size, sorted desc — the fast way to
    # answer "how much would deleting all node_modules reclaim". Never re-implement
    # this with your own recursive directory walk; find is a single parallel scan.
-4. spacesniff files <root> --json -n 25   # largest individual files
+4. nogb files <root> --json -n 25   # largest individual files
 5. Decide what is safe to delete. YOU own this judgment; typical candidates are
    rebuildable artifacts (node_modules, target, .venv, caches, old installers).
-6. spacesniff delete <paths...> --json    # DRY-RUN: per-path size + total "reclaimed"
+6. nogb delete <paths...> --json    # DRY-RUN: per-path size + total "reclaimed"
 7. Confirm with the user if the data is not trivially rebuildable.
-8. spacesniff delete <paths...> --force --json      # execute; best-effort
+8. nogb delete <paths...> --force --json      # execute; best-effort
    # locked/no-access items are skipped, everything else is deleted; receipt has
    # per-path deleted_bytes + failed_items + explained error (e.g. "locked by
    # another process", "access denied; may need administrator rights"), plus
@@ -177,9 +177,9 @@ Rules:
 - All sizes are bytes (apparent size) — an ESTIMATE. Actual freed disk space can
   be lower (NTFS compression, hardlinks, sparse files); check free space to verify.
 - duration_ms tells you how cheap re-scans are.
-- Running via npx? Use `npx -y --loglevel=error spacesniff ...` so npm's own
+- Running via npx? Use `npx -y --loglevel=error nogb ...` so npm's own
   notices never pollute captured output. npm's cache is NOT safe for concurrent
-  cold starts: `npm i -g spacesniff` first, or run one npx call to completion
+  cold starts: `npm i -g nogb` first, or run one npx call to completion
   before issuing parallel commands.
 - Useful flags: --depth N, --top N, --min-size 100MB, --exclude NAME, --threads N.
 "#;

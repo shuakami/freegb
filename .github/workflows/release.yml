@@ -45,9 +45,9 @@ jobs:
         run: |
           mkdir -p dist/${{ matrix.platform }}
           if [[ "${{ matrix.platform }}" == win32-* ]]; then
-            cp target/${{ matrix.target }}/release/spacesniff.exe dist/${{ matrix.platform }}/
+            cp target/${{ matrix.target }}/release/nogb.exe dist/${{ matrix.platform }}/
           else
-            cp target/${{ matrix.target }}/release/spacesniff dist/${{ matrix.platform }}/
+            cp target/${{ matrix.target }}/release/nogb dist/${{ matrix.platform }}/
           fi
       - uses: actions/upload-artifact@v4
         with:
@@ -75,12 +75,12 @@ jobs:
       - run: node scripts/build-npm.mjs dist
       - name: Publish platform packages
         run: |
-          for pkg in npm/spacesniff-*-*; do
+          for pkg in npm/nogb-*-*; do
             (cd "$pkg" && npm publish --access public)
           done
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Publish main package
-        run: cd npm/spacesniff && npm publish --access public
+        run: cd npm/nogb && npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
