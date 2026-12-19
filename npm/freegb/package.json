@@ -1,11 +1,11 @@
 {
-  "name": "nogb",
-  "version": "0.1.8",
+  "name": "freegb",
+  "version": "0.1.9",
   "description": "Agent-first disk space analyzer: blazing-fast parallel scans with compact, machine-readable output",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shuakami/nogb.git"
+    "url": "git+https://github.com/shuakami/freegb.git"
   },
   "keywords": [
     "disk",
@@ -17,12 +17,12 @@
     "cleanup"
   ],
   "bin": {
-    "nogb": "bin/nogb.js"
+    "freegb": "bin/freegb.js"
   },
   "engines": {
     "node": ">=16"
   },
   "optionalDependencies": {
-    "@cialloagent/nogb-win32-x64": "0.1.8"
+    "@cialloagent/freegb-win32-x64": "0.1.9"
   }
 }

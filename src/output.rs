@@ -333,7 +333,7 @@ impl DeleteOutcome {
     fn tick_progress(&mut self) {
         if self.last_progress.elapsed().as_secs() >= 2 {
             eprintln!(
-                "nogb: deleting… {} items, {} freed",
+                "freegb: deleting… {} items, {} freed",
                 self.deleted_items,
                 human_size(self.deleted_bytes)
             );
